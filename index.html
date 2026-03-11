@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Grammar Secondary School</title>
+    <link rel="icon" href="favicon.jpg" type="image/jpeg">
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Common Header for Public & Welcome View -->
+    <header id="main-header">
+        <div class="header-container glass-effect">
+            <div class="logo-section">
+                <img id="school-logo" src="" alt="School Logo" class="school-logo hidden-img">
+                <div class="title-section">
+                    <h1 id="school-name">Ali Grammar Secondary School</h1>
+                    <p id="header-text">Education For All</p>
+                </div>
+            </div>
+            <div class="header-right-actions" style="display: flex; gap: 15px; align-items: center;">
+                <button id="back-to-welcome-btn" class="btn-secondary view-hidden" style="padding: 0.5rem 1rem;"><i class="fa-solid fa-arrow-left"></i> Change Class</button>
+                <div class="admin-icon" id="login-btn" title="Admin Login">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-view" class="view-active">
+        <div class="welcome-header-bg">
+            <h1 class="welcome-title">download your academics PDFs</h1>
+            <button id="enroll-now-btn" class="btn-enroll">Enroll Now</button>
+        </div>
+        <div class="classes-container">
+            <h2>Select Your Class</h2>
+            <div class="class-buttons">
+                <button class="class-btn" data-class="Montessori">Montessori</button>
+                <button class="class-btn" data-class="Class 1">Class 1</button>
+                <button class="class-btn" data-class="Class 2">Class 2</button>
+                <button class="class-btn" data-class="Class 3">Class 3</button>
+                <button class="class-btn" data-class="Class 4">Class 4</button>
+                <button class="class-btn" data-class="Class 5">Class 5</button>
+                <button class="class-btn" data-class="Class 6">Class 6</button>
+                <button class="class-btn" data-class="Class 7">Class 7</button>
+                <button class="class-btn" data-class="Class 8">Class 8</button>
+                <button class="class-btn" data-class="Class 9">Class 9</button>
+                <button class="class-btn" data-class="Class 10">Class 10</button>
+            </div>
+        </div>
+        
+        <!-- Latest Updates Section -->
+        <div class="latest-updates-container">
+            <h2>Latest Update</h2>
+            <div id="latest-update-content" class="update-card glass-effect">
+                <p class="empty-state">No updates available at the moment.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Public Facing Page -->
+    <div id="public-view" class="view-hidden">
+        <main id="main-content">
+            <section class="hero hero-animate">
+                <div class="hero-content glass-effect">
+                    <h2 id="public-class-title">Academic Resource Portal</h2>
+                    <p>Access your essential school documents, past papers, and timetables below.</p>
+                </div>
+            </section>
+
+            <section class="categories-section">
+                <!-- Timetable -->
+                <div class="category-card card-animate">
+                    <div class="card-header">
+                        <i class="fa-regular fa-calendar-days icon-primary"></i>
+                        <h3>School Timetable</h3>
+                    </div>
+                    <div class="pdf-list" id="list-timetable">
+                        <p class="empty-state">No files available yet.</p>
+                    </div>
+                </div>
+
+                <!-- Syllabus -->
+                <div class="category-card card-animate">
+                    <div class="card-header">
+                        <i class="fa-solid fa-book-open icon-secondary"></i>
+                        <h3>Syllabus</h3>
+                    </div>
+                    <div class="pdf-list" id="list-syllabus">
+                        <p class="empty-state">No files available yet.</p>
+                    </div>
+                </div>
+
+                <!-- Past Papers -->
+                <div class="category-card card-animate">
+                    <div class="card-header">
+                        <i class="fa-solid fa-file-contract icon-tertiary"></i>
+                        <h3>Past Papers</h3>
+                    </div>
+                    <div class="pdf-list" id="list-pastpapers">
+                        <p class="empty-state">No files available yet.</p>
+                    </div>
+                </div>
+
+                <!-- Entry Test Papers -->
+                <div class="category-card card-animate">
+                    <div class="card-header">
+                        <i class="fa-solid fa-file-signature icon-quaternary"></i>
+                        <h3>Entry Test Papers</h3>
+                    </div>
+                    <div class="pdf-list" id="list-entrytest">
+                        <p class="empty-state">No files available yet.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer id="main-footer" class="glass-effect">
+        <p>&copy; <span id="current-year"></span> Ali Grammar Secondary School. All rights reserved.</p>
+    </footer>
+
+    <!-- Enrollment Modal -->
+    <div id="enroll-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2>Enrollment Form</h2>
+                <span class="close-btn" id="close-enroll">&times;</span>
+            </div>
+            <form id="enroll-form">
+                <div class="form-group">
+                    <label for="enroll-student-name">Student Name</label>
+                    <input type="text" id="enroll-student-name" placeholder="Enter student name" required>
+                </div>
+                <div class="form-group">
+                    <label for="enroll-father-name">Father's Name</label>
+                    <input type="text" id="enroll-father-name" placeholder="Enter father's name" required>
+                </div>
+                <div class="form-group">
+                    <label for="enroll-age">Age</label>
+                    <input type="number" id="enroll-age" placeholder="Enter age" min="3" max="50" required>
+                </div>
+                <div class="form-group">
+                    <label for="enroll-phone">Phone Number</label>
+                    <input type="tel" id="enroll-phone" placeholder="Enter phone number" required>
+                </div>
+                <div class="form-group">
+                    <label>Student Status</label>
+                    <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.25rem; font-weight: normal; margin: 0;">
+                            <input type="radio" name="student-status" value="Fresh" checked> Fresh
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.25rem; font-weight: normal; margin: 0;">
+                            <input type="radio" name="student-status" value="Previous School"> Previous School
+                        </label>
+                    </div>
+                </div>
+                <div id="enroll-prev-school-details" style="display: none;">
+                    <div class="form-group">
+                        <label for="enroll-prev-school-name">Previous School Name</label>
+                        <input type="text" id="enroll-prev-school-name" placeholder="Enter previous school name">
+                    </div>
+                    <div class="form-group">
+                        <label for="enroll-prev-percentage">Percentage of Previous Class</label>
+                        <input type="text" id="enroll-prev-percentage" placeholder="e.g. 85%">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-100">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content glass-effect">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <span class="close-btn" id="close-login">&times;</span>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <p id="login-error" class="error-msg"></p>
+                <button type="submit" class="btn-primary w-100">Login to Dashboard</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard View -->
+    <div id="admin-view" class="view-hidden">
+        <header class="admin-header glass-effect">
+            <div class="admin-header-left">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h2>Admin Dashboard</h2>
+            </div>
+            <div class="admin-header-right">
+                <button id="view-site-btn" class="btn-secondary"><i class="fa-solid fa-eye"></i> View Site</button>
+                <button id="logout-btn" class="btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <!-- Settings Panel -->
+            <section class="admin-panel glass-effect">
+                <div class="panel-header">
+                    <i class="fa-solid fa-gear"></i>
+                    <h3>Site Settings</h3>
+                </div>
+                <form id="settings-form">
+                    <div class="form-group">
+                        <label for="edit-school-name">School Name</label>
+                        <input type="text" id="edit-school-name" placeholder="e.g. Ali Grammar Secondary School">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-header-text">Header Text</label>
+                        <input type="text" id="edit-header-text" placeholder="e.g. Education For All">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-welcome-bg">Welcome Header Background Image</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="edit-welcome-bg" accept="image/png, image/jpeg, image/jpg">
+                            <div class="upload-placeholder">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Click to select header background (or use default)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-logo">Update Logo Image (JPG/PNG)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="edit-logo" accept="image/png, image/jpeg, image/jpg">
+                            <div class="upload-placeholder">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Click to select logo</span>
+                            </div>
+                        </div>
+                        <img id="logo-preview" class="logo-preview hidden-img" />
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+                    <p id="settings-success" class="success-msg"></p>
+                </form>
+            </section>
+
+            <!-- Latest Update Panel -->
+            <section class="admin-panel glass-effect">
+                <div class="panel-header">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <h3>Post Latest Update</h3>
+                </div>
+                <form id="update-form">
+                    <div class="form-group">
+                        <label for="update-text">Update Text (Optional if image provided)</label>
+                        <textarea id="update-text" rows="4" placeholder="Enter the latest news or update..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="update-image">Upload Image (Optional)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="update-image" accept="image/png, image/jpeg, image/jpg">
+                            <div class="upload-placeholder">
+                                <i class="fa-solid fa-image"></i>
+                                <span>Click to select an image for the update</span>
+                            </div>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <img id="update-preview" class="logo-preview hidden-img" />
+                            <br>
+                            <button type="button" id="clear-update-img-btn" class="btn-danger view-hidden" style="margin-top: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.8rem;">Remove Image</button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Update</button>
+                    <p id="update-success" class="success-msg"></p>
+                </form>
+            </section>
+
+            <!-- Upload Panel -->
+            <section class="admin-panel glass-effect">
+                <div class="panel-header">
+                    <i class="fa-solid fa-file-arrow-up"></i>
+                    <h3>Upload New PDF Document</h3>
+                </div>
+                <form id="upload-form">
+                    <div class="form-group">
+                        <label for="pdf-title">Document Title</label>
+                        <input type="text" id="pdf-title" placeholder="e.g. Midterm Syllabus 2026" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdf-class">Class Level</label>
+                        <select id="pdf-class" required>
+                            <option value="All">All Classes (General)</option>
+                            <option value="Montessori">Montessori</option>
+                            <option value="Class 1">Class 1</option>
+                            <option value="Class 2">Class 2</option>
+                            <option value="Class 3">Class 3</option>
+                            <option value="Class 4">Class 4</option>
+                            <option value="Class 5">Class 5</option>
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 10">Class 10</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdf-category">Document Type</label>
+                        <select id="pdf-category" required>
+                            <option value="timetable">School Timetable</option>
+                            <option value="syllabus">Syllabus</option>
+                            <option value="pastpapers">Past Papers</option>
+                            <option value="entrytest">Entry Test Papers</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pdf-file">PDF File</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="pdf-file" accept="application/pdf" required>
+                            <div class="upload-placeholder" id="pdf-upload-placeholder">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Click to select PDF file</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Document</button>
+                    <p id="upload-success" class="success-msg"></p>
+                </form>
+            </section>
+            
+            <!-- Manage Documents Panel -->
+            <section class="admin-panel glass-effect full-width-panel">
+                <div class="panel-header">
+                    <i class="fa-solid fa-list-check"></i>
+                    <h3>Manage Documents</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Class</th>
+                                <th>Type</th>
+                                <th>Date Added</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-doc-list">
+                            <!-- Documents will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+                <p id="no-docs-msg" class="empty-state">No documents uploaded yet.</p>
+            </section>
+        </main>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/923172158715" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- localForage for larger storage (Base64 PDFs) if needed locally -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js"></script>
+    <!-- Validation and Logic -->
+    <script src="script.js"></script>
+</body>
+</html>
